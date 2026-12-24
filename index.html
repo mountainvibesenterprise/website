@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mountain Vibes Enterprise | Mushroom Farming &amp; BSF Larvae Cultivation</title>
+  <meta name="description" content="Mountain Vibes Enterprise (mountainvibesenterprise.in) — Sustainable Mushroom Farming &amp; BSF Larvae Cultivation in Tiruvannamalai, Tamil Nadu." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Tamil:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #C5D3C1;
+      --surface: #D6E1D2;
+      --surface-recessed: #B4C5AF;
+      --bevel-light: #EEF4EB;
+      --bevel-dark: #6D8268;
+      --bevel-darker: #3D4F39;
+      --ink: #142217;
+      --ink-soft: #314535;
+      --forest: #1F4D2B;
+      --forest-light: #357044;
+      --forest-dark: #102B17;
+      --line: #6D8268;
+      --accent: #1F4D2B;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[lang="ta"] body {
+      font-family: 'Noto Sans Tamil', 'Inter', system-ui, sans-serif;
+    }
+    html[lang="hi"] body {
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+    }
+    section[id] {
+      scroll-margin-top: 7rem;
+    }
+    .font-mono-tech {
+      font-family: 'IBM Plex Mono', 'Noto Sans Tamil', 'Noto Sans Devanagari', monospace;
+    }
+    /* Crisp matte Minesweeper bevels (no gloss, no blur) */
+    .ms-raised {
+      background-color: var(--surface);
+      border-top: 2px solid var(--bevel-light);
+      border-left: 2px solid var(--bevel-light);
+      border-right: 2px solid var(--bevel-dark);
+      border-bottom: 2px solid var(--bevel-dark);
+    }
+    .ms-sunken {
+      background-color: var(--surface-recessed);
+      border-top: 2px solid var(--bevel-dark);
+      border-left: 2px solid var(--bevel-dark);
+      border-right: 2px solid var(--bevel-light);
+      border-bottom: 2px solid var(--bevel-light);
+    }
+    .ms-btn {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-top: 2px solid var(--bevel-light);
+      border-left: 2px solid var(--bevel-light);
+      border-right: 2px solid var(--bevel-dark);
+      border-bottom: 2px solid var(--bevel-dark);
+      transition: background-color 0.08s ease;
+    }
+    .ms-btn:hover {
+      background-color: #DFEAD9;
+    }
+    .ms-btn:active {
+      border-top: 2px solid var(--bevel-dark);
+      border-left: 2px solid var(--bevel-dark);
+      border-right: 2px solid var(--bevel-light);
+      border-bottom: 2px solid var(--bevel-light);
+    }
+    .ms-btn-primary {
+      background-color: var(--forest);
+      color: #EEF4EB;
+      border-top: 2px solid var(--forest-light);
+      border-left: 2px solid var(--forest-light);
+      border-right: 2px solid var(--forest-dark);
+      border-bottom: 2px solid var(--forest-dark);
+      transition: background-color 0.08s ease;
+    }
+    .ms-btn-primary:hover {
+      background-color: #275E35;
+    }
+    .ms-btn-primary:active {
+      border-top: 2px solid var(--forest-dark);
+      border-left: 2px solid var(--forest-dark);
+      border-right: 2px solid var(--forest-light);
+      border-bottom: 2px solid var(--forest-light);
+    }
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--forest);
+      color: #EEF4EB;
+      border-top: 2px solid var(--forest-dark);
+      border-left: 2px solid var(--forest-dark);
+      border-right: 2px solid var(--forest-light);
+      border-bottom: 2px solid var(--forest-light);
+    }
+    .input-flat {
+      background: #EEF4EB;
+      border-top: 2px solid var(--bevel-dark);
+      border-left: 2px solid var(--bevel-dark);
+      border-right: 2px solid var(--bevel-light);
+      border-bottom: 2px solid var(--bevel-light);
+      color: var(--ink);
+    }
+    .input-flat:focus {
+      outline: 2px solid var(--forest);
+      outline-offset: -2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Clean Sticky Header -->
+  <header class="sticky top-0 z-40 ms-raised">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <button type="button" onclick="showMainSite('#top')" class="flex items-center gap-3 text-left focus:outline-none">
+        <div class="ms-sunken shrink-0" style="background-color: #FDFDFB">
+          <img
+            src="https://media.licdn.com/dms/image/v2/D4D0BAQFb9PP-6PY5Dg/company-logo_100_100/B4DaGiO5LBKMAM-/0/1793723176015?e=1799884800&amp;v=beta&amp;t=VO9ssQTUOgpg1_s5ausaW2vUH4lGW7a6UUAmUpJWf-w"
+            data-fallback-local="./images/logo.png"
+            onerror="handleLogoFallback(this)"
+            alt="Mountain Vibes Enterprise"
+            class="block h-12 sm:h-14 w-auto object-contain" />
+        </div>
+        <div class="hidden lg:block">
+          <span class="block text-sm sm:text-base font-bold tracking-tight text-[#142217] leading-none" data-i18n="brand.name">Mountain Vibes Enterprise</span>
+          <span class="block text-[11px] font-mono-tech text-[#314535] mt-0.5">mountainvibesenterprise.in</span>
+        </div>
+      </button>
+
+      <!-- Navigation -->
+      <div class="flex items-center gap-3 lg:gap-5">
+        <nav class="hidden md:flex items-center gap-3 lg:gap-5 text-xs font-semibold text-[#314535]">
+          <a href="#services" onclick="showMainSite('#services')" class="hover:text-[#142217] transition-colors" data-i18n="nav.services">Services</a>
+          <a href="#founder" onclick="showMainSite('#founder')" class="hover:text-[#142217] transition-colors" data-i18n="nav.founder">Founder</a>
+          <a href="#booking" onclick="showMainSite('#booking')" class="hover:text-[#142217] transition-colors" data-i18n="nav.booking">Booking</a>
+          <a href="#contact" onclick="showMainSite('#contact')" class="hover:text-[#142217] transition-colors" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <!-- Language Switcher -->
+        <div class="ms-sunken p-0.5 flex items-center gap-0.5" role="group" aria-label="Language selector">
+          <button type="button" data-lang-btn="en" aria-pressed="true" onclick="setLanguage('en')" class="lang-btn ms-btn px-2 py-1 text-[11px] font-mono-tech font-semibold">EN</button>
+          <button type="button" data-lang-btn="ta" aria-pressed="false" onclick="setLanguage('ta')" class="lang-btn ms-btn px-2 py-1 text-[11px] font-mono-tech font-semibold">தமிழ்</button>
+          <button type="button" data-lang-btn="hi" aria-pressed="false" onclick="setLanguage('hi')" class="lang-btn ms-btn px-2 py-1 text-[11px] font-mono-tech font-semibold">हिन्दी</button>
+        </div>
+
+        <a href="#booking" onclick="showMainSite('#booking')" class="hidden sm:inline-block ms-btn-primary px-4 py-2 text-xs font-semibold" data-i18n="nav.bookBtn">Book Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SINGLE-PAGE SITE ==================== -->
+  <main id="main-site" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+    <!-- Hero -->
+    <section id="top" class="ms-raised p-6 sm:p-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <p class="inline-block ms-sunken px-3 py-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#1F4D2B] font-semibold" data-i18n="hero.badge">
+            Tiruvannamalai, Tamil Nadu &bull; Circular Agri-Biotech
+          </p>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#142217] leading-[1.1]" data-i18n="hero.title">
+            Mushroom Farming &amp; BSF Larvae Cultivation
+          </h1>
+          <p class="text-base text-[#314535] max-w-2xl leading-relaxed" data-i18n="hero.subtitle">
+            Practical, zero-waste biological systems turning regional biomass into edible mushrooms, high-protein Black Soldier Fly larvae feed, and organic frass biofertilizer.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#booking" class="ms-btn-primary px-6 py-2.5 text-sm font-semibold" data-i18n="hero.ctaPrimary">Book Consultation</a>
+            <a href="#services" class="ms-btn px-6 py-2.5 text-sm font-semibold" data-i18n="hero.ctaSecondary">View Services</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 ms-sunken p-5 space-y-3">
+          <div class="ms-raised p-2 flex items-center justify-center" style="background-color: #FDFDFB">
+            <img
+              src="https://media.licdn.com/dms/image/v2/D4D0BAQFb9PP-6PY5Dg/company-logo_100_100/B4DaGiO5LBKMAM-/0/1793723176015?e=1799884800&amp;v=beta&amp;t=VO9ssQTUOgpg1_s5ausaW2vUH4lGW7a6UUAmUpJWf-w"
+              data-fallback-local="./images/logo.png"
+              onerror="handleLogoFallback(this)"
+              alt="Mountain Vibes Enterprise Logo"
+              class="block max-h-28 w-auto mx-auto object-contain" />
+          </div>
+          <div class="font-mono-tech text-[11px] uppercase tracking-wider text-[#1F4D2B] font-semibold" data-i18n="hero.cardLabel">Firm Snapshot</div>
+          <dl class="space-y-2.5 text-sm">
+            <div class="flex justify-between border-b border-[#6D8268]/40 pb-2">
+              <dt class="text-[#314535]" data-i18n="hero.firmLabel">Entity</dt>
+              <dd class="font-semibold text-[#142217]" data-i18n="hero.firmValue">Registered Partnership Firm</dd>
+            </div>
+            <div class="flex justify-between pb-1">
+              <dt class="text-[#314535]" data-i18n="hero.baseLabel">Base</dt>
+              <dd class="font-semibold text-[#142217] text-right" data-i18n="hero.baseValue">Chengam Rd, Tiruvannamalai</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="ms-raised p-6 sm:p-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="font-mono-tech text-xs uppercase tracking-widest text-[#1F4D2B] font-semibold mb-1" data-i18n="services.kicker">01 / Operations</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#142217]" data-i18n="services.title">Services We Provide</h2>
+        </div>
+        <span class="ms-sunken px-3 py-1 font-mono-tech text-xs text-[#142217] font-semibold" data-i18n="services.count">3 Core Modules</span>
+      </div>
+
+      <div class="ms-sunken p-2 grid md:grid-cols-3 gap-2">
+        <button type="button" onclick="openVerticalPage('mushroom')" class="ms-raised p-5 space-y-2 text-left hover:bg-[#DFEAD9] transition-colors cursor-pointer group">
+          <span class="font-mono-tech text-xs font-semibold text-[#1F4D2B]">01 / FUNGI</span>
+          <h3 class="text-base font-bold text-[#142217]" data-i18n="services.s1Title">Mushroom Farming</h3>
+          <p class="text-sm text-[#314535] leading-relaxed" data-i18n="services.s1Desc">Indoor setups, clean spawn workflows, climate control, and value-added dried mushroom products.</p>
+          <span class="inline-block pt-1 font-mono-tech text-[11px] font-semibold text-[#1F4D2B] group-hover:underline" data-i18n="services.learnMore">Open Vertical →</span>
+        </button>
+        <button type="button" onclick="openVerticalPage('bsf')" class="ms-raised p-5 space-y-2 text-left hover:bg-[#DFEAD9] transition-colors cursor-pointer group">
+          <span class="font-mono-tech text-xs font-semibold text-[#1F4D2B]">02 / ENTOMOLOGY</span>
+          <h3 class="text-base font-bold text-[#142217]" data-i18n="services.s2Title">BSF Larvae Cultivation</h3>
+          <p class="text-sm text-[#314535] leading-relaxed" data-i18n="services.s2Desc">Organic waste bioconversion units producing high-protein poultry/aquaculture feed and frass fertilizer.</p>
+          <span class="inline-block pt-1 font-mono-tech text-[11px] font-semibold text-[#1F4D2B] group-hover:underline" data-i18n="services.learnMore">Open Vertical →</span>
+        </button>
+        <button type="button" onclick="openVerticalPage('workshops')" class="ms-raised p-5 space-y-2 text-left hover:bg-[#DFEAD9] transition-colors cursor-pointer group">
+          <span class="font-mono-tech text-xs font-semibold text-[#1F4D2B]">03 / TRAINING</span>
+          <h3 class="text-base font-bold text-[#142217]" data-i18n="services.s5Title">Hands-On Workshops</h3>
+          <p class="text-sm text-[#314535] leading-relaxed" data-i18n="services.s5Desc">Simple, practical training for farmers, SHGs, and beginners on growing mushrooms and caring for BSF larvae.</p>
+          <span class="inline-block pt-1 font-mono-tech text-[11px] font-semibold text-[#1F4D2B] group-hover:underline" data-i18n="services.learnMore">Open Vertical →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Founder & Partners -->
+    <section id="founder" class="ms-raised p-6 sm:p-10 space-y-8">
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5 lg:col-span-4 ms-sunken p-5">
+          <img
+            src="https://media.licdn.com/dms/image/v2/D5603AQGFuQfqb-7CrA/profile-displayphoto-scale_400_400/B56aGxDCLaJQAo-/0/1793971727688?e=1799884800&amp;v=beta&amp;t=3lHoq7bB5xw8wwcroTbw-RSPJdXZtKQiUAZETDvxq0k"
+            data-fallback-local="./images/harish-alakesan.jpg"
+            onerror="handleFounderFallback(this)"
+            alt="Harish Alakesan"
+            class="block w-full max-w-sm mx-auto h-auto ms-raised object-cover" />
+        </div>
+        <div class="md:col-span-7 lg:col-span-8 space-y-4">
+          <p class="font-mono-tech text-xs uppercase tracking-widest text-[#1F4D2B] font-semibold" data-i18n="founder.kicker">02 / Leadership &amp; About</p>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#142217]" data-i18n="founder.name">Harish Alakesan</h2>
+            <p class="font-mono-tech text-sm font-semibold text-[#1F4D2B] mt-1.5" data-i18n="founder.role">Founder &amp; Managing Partner</p>
+            <p class="text-sm font-medium text-[#142217] mt-1.5" data-i18n="founder.qualification">Post Graduate in M.Sc. Life Sciences</p>
+          </div>
+          <p class="text-sm sm:text-base text-[#314535] leading-relaxed max-w-2xl" data-i18n="founder.bio">Leading circular bio-production and farm advisory initiatives.</p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-[#6D8268]/40">
+        <h3 class="font-mono-tech text-xs uppercase tracking-widest text-[#1F4D2B] font-semibold mb-3" data-i18n="partners.title">Other Partners</h3>
+        <ul class="ms-sunken p-1.5 grid sm:grid-cols-2 gap-1.5">
+          <li class="ms-raised px-4 py-3 flex flex-col justify-center gap-0.5">
+            <p class="font-mono-tech text-[11px] uppercase font-semibold text-[#1F4D2B]" data-i18n="partners.p2Role">Partner</p>
+            <h4 class="text-sm font-bold text-[#142217]" data-i18n="partners.p2Name">Ms. Prema</h4>
+          </li>
+          <li class="ms-raised px-4 py-3 space-y-0.5">
+            <p class="font-mono-tech text-[11px] uppercase font-semibold text-[#1F4D2B]" data-i18n="partners.p3Role">Company Partner</p>
+            <h4 class="text-sm font-bold text-[#142217]">Mountain Vibes Research Services Private Limited</h4>
+            <p class="text-xs font-medium text-[#142217]" data-i18n="partners.p3Rep">Represented by Mr. Siddardha Renduchintala, Founder &amp; Director</p>
+            <p class="text-xs text-[#314535]" data-i18n="partners.p3Desc">Hyderabad-based multidisciplinary research and consulting company.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking" class="ms-raised p-6 sm:p-10">
+      <div class="mb-6">
+        <p class="font-mono-tech text-xs uppercase tracking-widest text-[#1F4D2B] font-semibold mb-1" data-i18n="booking.kicker">03 / Scheduling</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#142217]" data-i18n="booking.title">Book a Consultation</h2>
+      </div>
+
+      <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <label for="bService" class="block font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1.5" data-i18n="booking.serviceLabel">Service</label>
+          <select id="bService" required class="w-full input-flat px-3 py-2 text-sm">
+            <option value="Mushroom Farming" data-i18n="booking.optMushroom">Mushroom Farming</option>
+            <option value="BSF Larvae Cultivation" data-i18n="booking.optBsf">BSF Larvae Cultivation</option>
+            <option value="Hands-On Workshops" data-i18n="booking.optWorkshops">Hands-On Workshops</option>
+            <option value="General Advisory" data-i18n="booking.optGeneral">General Advisory</option>
+          </select>
+        </div>
+        <div>
+          <label for="bMode" class="block font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1.5" data-i18n="booking.modeLabel">Mode</label>
+          <select id="bMode" required class="w-full input-flat px-3 py-2 text-sm">
+            <option value="Tiruvannamalai Office" data-i18n="booking.optOffice">Tiruvannamalai Office</option>
+            <option value="Online Call" data-i18n="booking.optOnline">Online Call</option>
+          </select>
+        </div>
+        <div>
+          <label for="bDate" class="block font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1.5" data-i18n="booking.dateLabel">Preferred Date</label>
+          <input id="bDate" type="date" required class="w-full input-flat px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="bName" class="block font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1.5" data-i18n="booking.nameLabel">Full Name</label>
+          <input id="bName" type="text" required placeholder="Your name" data-i18n-placeholder="booking.namePlaceholder" class="w-full input-flat px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="bPhone" class="block font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1.5" data-i18n="booking.phoneLabel">Phone / Email</label>
+          <input id="bPhone" type="text" required placeholder="+91 ... or email" data-i18n-placeholder="booking.phonePlaceholder" class="w-full input-flat px-3 py-2 text-sm" />
+        </div>
+        <div class="flex items-end">
+          <button type="submit" class="w-full ms-btn-primary py-2 px-5 text-sm font-semibold" data-i18n="booking.submit">
+            Confirm Request
+          </button>
+        </div>
+      </form>
+      <div id="bookingStatus" class="hidden mt-5 ms-sunken p-4 text-sm font-medium text-[#142217]"></div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contact" class="ms-raised p-6 sm:p-10 grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 space-y-5">
+        <div>
+          <p class="font-mono-tech text-xs uppercase tracking-widest text-[#1F4D2B] font-semibold mb-1" data-i18n="contact.kicker">04 / Location</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#142217]" data-i18n="contact.title">Contact &amp; Office</h2>
+        </div>
+        <dl class="space-y-4 text-sm ms-sunken p-5">
+          <div>
+            <dt class="font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1" data-i18n="contact.addressLabel">Address</dt>
+            <dd class="text-[#142217] font-medium" data-i18n="contact.addressValue">Chengam Road, Tiruvannamalai, Tamil Nadu, India</dd>
+          </div>
+          <div>
+            <dt class="font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1" data-i18n="contact.phoneLabel">Phone</dt>
+            <dd class="text-[#142217] font-medium"><a href="tel:+919023744072" class="hover:underline">+91 9023744072</a></dd>
+          </div>
+          <div>
+            <dt class="font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1">Email</dt>
+            <dd class="text-[#142217] font-medium break-all"><a href="mailto:mountainvibesenterprise@gmail.com" class="hover:underline">mountainvibesenterprise@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt class="font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1">LinkedIn</dt>
+            <dd class="text-[#142217] font-medium"><a href="https://www.linkedin.com/company/mountain-vibes-enterprise/home/" target="_blank" rel="noopener noreferrer" class="text-[#1F4D2B] underline hover:text-[#142217]">linkedin.com/company/mountain-vibes-enterprise</a></dd>
+          </div>
+          <div>
+            <dt class="font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1" data-i18n="contact.hoursLabel">Hours</dt>
+            <dd class="text-[#142217] font-medium" data-i18n="contact.hoursValue">Mon–Sat, 09:30–18:00 IST</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="lg:col-span-7 ms-sunken p-1.5 h-80">
+        <iframe
+          title="Mountain Vibes Enterprise Office Map"
+          src="https://maps.google.com/maps?q=Chengam+Road,+Tiruvannamalai,+Tamil+Nadu,+India&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="ms-raised px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#314535]">
+      <div class="flex items-center gap-2.5">
+        <div class="ms-sunken shrink-0" style="background-color: #FDFDFB">
+          <img
+            src="https://media.licdn.com/dms/image/v2/D4D0BAQFb9PP-6PY5Dg/company-logo_100_100/B4DaGiO5LBKMAM-/0/1793723176015?e=1799884800&amp;v=beta&amp;t=VO9ssQTUOgpg1_s5ausaW2vUH4lGW7a6UUAmUpJWf-w"
+            data-fallback-local="./images/logo.png"
+            onerror="handleLogoFallback(this)"
+            alt=""
+            class="block h-10 w-auto object-contain" />
+        </div>
+        <div>
+          <span class="font-bold text-[#142217]" data-i18n="footer.firm">Mountain Vibes Enterprise</span> &bull; <span data-i18n="footer.rights">Tiruvannamalai, India</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="ms-btn px-3 py-1 font-semibold" data-i18n="footer.top">Back to top</a>
+        <button type="button" onclick="openTermsPage()" class="ms-btn px-3 py-1 font-semibold" data-i18n="footer.terms">
+          Terms &amp; Conditions
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== DEDICATED VERTICAL DETAIL VIEW ==================== -->
+  <section id="vertical-page" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-12">
+    <div class="ms-raised p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#6D8268]/40 pb-5">
+        <div>
+          <p id="vertical-kicker" class="font-mono-tech text-xs uppercase tracking-widest text-[#1F4D2B] font-semibold mb-1"></p>
+          <h1 id="vertical-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#142217]"></h1>
+        </div>
+        <button type="button" onclick="showMainSite('#services')" class="ms-btn px-4 py-2 text-xs font-semibold" data-i18n="vertical.back">
+          &larr; Back to Services
+        </button>
+      </div>
+
+      <div class="ms-sunken p-6 space-y-4">
+        <p id="vertical-desc" class="text-sm sm:text-base text-[#314535] leading-relaxed"></p>
+        <div class="pt-2 border-t border-[#6D8268]/40 flex flex-wrap gap-3">
+          <button type="button" onclick="bookCurrentVertical()" class="ms-btn-primary px-5 py-2 text-sm font-semibold" data-i18n="vertical.bookBtn">
+            Book Consultation for This Vertical
+          </button>
+          <button type="button" onclick="showMainSite('#services')" class="ms-btn px-5 py-2 text-sm font-semibold" data-i18n="vertical.allBtn">
+            View All Services
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEPARATE TERMS & CONDITIONS VIEW ==================== -->
+  <section id="terms-page" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-12">
+    <div class="ms-raised p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#6D8268]/40 pb-5">
+        <div>
+          <p class="font-mono-tech text-xs uppercase tracking-widest text-[#1F4D2B] font-semibold mb-1" data-i18n="terms.kicker">Legal Notice</p>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#142217]" data-i18n="terms.title">Terms &amp; Conditions</h1>
+        </div>
+        <button type="button" onclick="showMainSite('#contact')" class="ms-btn px-4 py-2 text-xs font-semibold" data-i18n="terms.back">
+          &larr; Back to Site
+        </button>
+      </div>
+
+      <div class="ms-sunken p-6 text-sm text-[#314535] space-y-4 leading-relaxed">
+        <p data-i18n="terms.p1"><strong class="text-[#162419]">1. Scope:</strong> These Terms &amp; Conditions govern use of <strong class="text-[#162419]">mountainvibesenterprise.in</strong> operated by <strong class="text-[#162419]">Mountain Vibes Enterprise</strong> (registered partnership firm, Tiruvannamalai, Tamil Nadu, India) under the Indian Contract Act, 1872.</p>
+        <p data-i18n="terms.p2"><strong class="text-[#162419]">2. Advisory Disclaimer:</strong> Mushroom cultivation, Black Soldier Fly (BSF) larvae rearing, tissue culture guidance, and unit-economics notes are provided for informational and advisory purposes; yields depend on site hygiene, climate, and execution.</p>
+        <p data-i18n="terms.p3"><strong class="text-[#162419]">3. Bookings:</strong> Consultation requests submitted online are scheduling inquiries and do not create a binding service agreement until confirmed by the firm.</p>
+        <p data-i18n="terms.p4"><strong class="text-[#162419]">4. Privacy &amp; IT Compliance:</strong> Contact details submitted via forms are used solely to respond to inquiries, aligned with the Information Technology Act, 2000 and applicable Indian data protection principles.</p>
+        <p data-i18n="terms.p5"><strong class="text-[#162419]">5. Jurisdiction:</strong> Governed by the laws of India, subject to the exclusive jurisdiction of competent courts in Tiruvannamalai, Tamil Nadu.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const STORAGE_KEY = 'mve_lang';
+
+    const SVG_LOGO_FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 70" fill="none">' +
+      '<rect width="120" height="70" fill="#FDFDFB"/>' +
+      '<path d="M12 56 L46 20 L66 42 L80 28 L108 56 Z" fill="#B8863B" opacity="0.25"/>' +
+      '<path d="M12 56 L46 20 L66 42 L80 28 L108 56" stroke="#8C5E1A" stroke-width="3.5" stroke-linejoin="round" fill="none"/>' +
+      '<path d="M60 10 C65 15 65 21 60 25 C55 21 55 15 60 10 Z" fill="#1F4D2B"/>' +
+      '</svg>'
+    );
+
+    const SVG_FOUNDER_FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">' +
+      '<rect width="400" height="400" fill="#1F4D2B"/>' +
+      '<text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#EEF4EB" font-family="Inter, sans-serif" font-size="120" font-weight="700">HA</text>' +
+      '</svg>'
+    );
+
+    function handleLogoFallback(img) {
+      const localSrc = img.getAttribute('data-fallback-local');
+      if (!img.dataset.triedLocal && localSrc) {
+        img.dataset.triedLocal = '1';
+        img.src = localSrc;
+      } else if (!img.dataset.triedSvg) {
+        img.dataset.triedSvg = '1';
+        img.src = SVG_LOGO_FALLBACK;
+      }
+    }
+
+    function handleFounderFallback(img) {
+      const localSrc = img.getAttribute('data-fallback-local');
+      if (!img.dataset.triedLocal && localSrc) {
+        img.dataset.triedLocal = '1';
+        img.src = localSrc;
+      } else if (!img.dataset.triedSvg) {
+        img.dataset.triedSvg = '1';
+        img.src = SVG_FOUNDER_FALLBACK;
+      }
+    }
+
+    const I18N = {
+      en: {
+        pageTitle: 'Mountain Vibes Enterprise | Mushroom Farming & BSF Larvae Cultivation',
+        'brand.name': 'Mountain Vibes Enterprise',
+        'nav.services': 'Services',
+        'nav.founder': 'Founder',
+        'nav.booking': 'Booking',
+        'nav.contact': 'Contact',
+        'nav.bookBtn': 'Book Consultation',
+        'hero.badge': 'Tiruvannamalai, Tamil Nadu • Circular Agri-Biotech',
+        'hero.title': 'Mushroom Farming & BSF Larvae Cultivation',
+        'hero.subtitle': 'Practical, zero-waste biological systems turning regional biomass into edible mushrooms, high-protein Black Soldier Fly larvae feed, and organic frass biofertilizer.',
+        'hero.ctaPrimary': 'Book Consultation',
+        'hero.ctaSecondary': 'View Services',
+        'hero.cardLabel': 'Firm Snapshot',
+        'hero.firmLabel': 'Entity',
+        'hero.firmValue': 'Registered Partnership Firm',
+        'hero.baseLabel': 'Base',
+        'hero.baseValue': 'Chengam Rd, Tiruvannamalai',
+        'services.kicker': '01 / Operations',
+        'services.title': 'Services We Provide',
+        'services.count': '3 Core Modules',
+        'services.learnMore': 'Open Vertical →',
+        'services.s1Title': 'Mushroom Farming',
+        'services.s1Desc': 'Indoor setups, clean spawn workflows, climate control, and value-added dried mushroom products.',
+        'services.s2Title': 'BSF Larvae Cultivation',
+        'services.s2Desc': 'Organic waste bioconversion units producing high-protein poultry/aquaculture feed and frass fertilizer.',
+        'services.s5Title': 'Hands-On Workshops',
+        'services.s5Desc': 'Simple, practical training for farmers, SHGs, and beginners on growing mushrooms and caring for BSF larvae.',
+        'vertical.back': '← Back to Services',
+        'vertical.bookBtn': 'Book Consultation for This Vertical',
+        'vertical.allBtn': 'View All Services',
+        'founder.kicker': '02 / Leadership & About',
+        'founder.name': 'Harish Alakesan',
+        'founder.role': 'Founder & Managing Partner',
+        'founder.qualification': 'Post Graduate in M.Sc. Life Sciences',
+        'founder.bio': 'Leading circular bio-production and farm advisory initiatives.',
+        'partners.title': 'Other Partners',
+        'partners.p2Name': 'Ms. Prema',
+        'partners.p2Role': 'Partner',
+        'partners.p3Role': 'Company Partner',
+        'partners.p3Rep': 'Represented by Mr. Siddardha Renduchintala, Founder & Director',
+        'partners.p3Desc': 'Hyderabad-based multidisciplinary research and consulting company.',
+        'booking.kicker': '03 / Scheduling',
+        'booking.title': 'Book a Consultation',
+        'booking.serviceLabel': 'Service',
+        'booking.optMushroom': 'Mushroom Farming',
+        'booking.optBsf': 'BSF Larvae Cultivation',
+        'booking.optWorkshops': 'Hands-On Workshops',
+        'booking.optGeneral': 'General Advisory',
+        'booking.modeLabel': 'Mode',
+        'booking.optOffice': 'Tiruvannamalai Office',
+        'booking.optOnline': 'Online Call',
+        'booking.dateLabel': 'Preferred Date',
+        'booking.nameLabel': 'Full Name',
+        'booking.namePlaceholder': 'Your name',
+        'booking.phoneLabel': 'Phone / Email',
+        'booking.phonePlaceholder': '+91 ... or email',
+        'booking.submit': 'Confirm Request',
+        'booking.confirmed': (name, service, date) => `Request logged for ${name} (${service} on ${date}). We will confirm via contact details.`,
+        'contact.kicker': '04 / Location',
+        'contact.title': 'Contact & Office',
+        'contact.addressLabel': 'Address',
+        'contact.addressValue': 'Chengam Road, Tiruvannamalai, Tamil Nadu, India',
+        'contact.phoneLabel': 'Phone',
+        'contact.hoursLabel': 'Hours',
+        'contact.hoursValue': 'Mon–Sat, 09:30–18:00 IST',
+        'footer.firm': 'Mountain Vibes Enterprise',
+        'footer.rights': 'Tiruvannamalai, India',
+        'footer.top': 'Back to top',
+        'footer.terms': 'Terms & Conditions',
+        'terms.kicker': 'Legal Notice',
+        'terms.title': 'Terms & Conditions',
+        'terms.back': '← Back to Site',
+        'terms.p1': '<strong class="text-[#162419]">1. Scope:</strong> These Terms &amp; Conditions govern use of <strong class="text-[#162419]">mountainvibesenterprise.in</strong> operated by <strong class="text-[#162419]">Mountain Vibes Enterprise</strong> (registered partnership firm, Tiruvannamalai, Tamil Nadu, India) under the Indian Contract Act, 1872.',
+        'terms.p2': '<strong class="text-[#162419]">2. Advisory Disclaimer:</strong> Mushroom cultivation, Black Soldier Fly (BSF) larvae rearing, tissue culture guidance, and unit-economics notes are provided for informational and advisory purposes; yields depend on site hygiene, climate, and execution.',
+        'terms.p3': '<strong class="text-[#162419]">3. Bookings:</strong> Consultation requests submitted online are scheduling inquiries and do not create a binding service agreement until confirmed by the firm.',
+        'terms.p4': '<strong class="text-[#162419]">4. Privacy &amp; IT Compliance:</strong> Contact details submitted via forms are used solely to respond to inquiries, aligned with the Information Technology Act, 2000 and applicable Indian data protection principles.',
+        'terms.p5': '<strong class="text-[#162419]">5. Jurisdiction:</strong> Governed by the laws of India, subject to the exclusive jurisdiction of competent courts in Tiruvannamalai, Tamil Nadu.'
+      },
+      ta: {
+        pageTitle: 'மவுண்டன் வைப்ஸ் எண்டர்பிரைஸ் | காளான் வளர்ப்பு & BSF லார்வா வளர்ப்பு',
+        'brand.name': 'மவுண்டன் வைப்ஸ் எண்டர்பிரைஸ்',
+        'nav.services': 'சேவைகள்',
+        'nav.founder': 'நிறுவனர்',
+        'nav.booking': 'முன்பதிவு',
+        'nav.contact': 'தொடர்பு',
+        'nav.bookBtn': 'பதிவு',
+        'hero.badge': 'திருவண்ணாமலை, தமிழ்நாடு • வட்ட வேளாண் உயிரித் தொழில்நுட்பம்',
+        'hero.title': 'காளான் வளர்ப்பு & BSF லார்வா வளர்ப்பு',
+        'hero.subtitle': 'உள்ளூர் உயிரித் திடக்கழிவுகளை சமையல் காளான்கள், அதிக புரதம் கொண்ட BSF லார்வா தீவனம் மற்றும் இயற்கை உரமாக மாற்றும் நடைமுறை அமைப்புகள்.',
+        'hero.ctaPrimary': 'ஆலோசனை முன்பதிவு',
+        'hero.ctaSecondary': 'சேவைகளைக் காண்க',
+        'hero.cardLabel': 'நிறுவன விவரம்',
+        'hero.firmLabel': 'வகை',
+        'hero.firmValue': 'பதிவு செய்யப்பட்ட கூட்டாண்மை நிறுவனம்',
+        'hero.baseLabel': 'இடம்',
+        'hero.baseValue': 'செங்கம் சாலை, திருவண்ணாமலை',
+        'services.kicker': '01 / செயல்பாடுகள்',
+        'services.title': 'நாங்கள் வழங்கும் சேவைகள்',
+        'services.count': '3 முக்கிய பிரிவுகள்',
+        'services.learnMore': 'விவரம் காண்க →',
+        'services.s1Title': 'காளான் வளர்ப்பு',
+        'services.s1Desc': 'உள்ளரங்க அமைப்புகள், தூய வித்து நடைமுறைகள், தட்பவெப்பக் கட்டுப்பாடு மற்றும் மதிப்பு கூட்டப்பட்ட உலர் காளான் தயாரிப்புகள்.',
+        'services.s2Title': 'BSF லார்வா வளர்ப்பு',
+        'services.s2Desc': 'கரிமக் கழிவுகளை கோழி/மீன் தீவனமாகவும் இயற்கை உரமாகவும் மாற்றும் அமைப்புகள்.',
+        'services.s5Title': 'நேரடிப் பயிற்சிப் பட்டறைகள்',
+        'services.s5Desc': 'விவசாயிகள் மற்றும் ஆரம்பநிலையாளர்களுக்கு காளான் மற்றும் BSF லார்வா வளர்ப்பு பற்றிய எளிய, நடைமுறைப் பயிற்சி.',
+        'vertical.back': '← சேவைகளுக்குத் திரும்புக',
+        'vertical.bookBtn': 'இப்பிரிவுக்கு ஆலோசனை பதிவு செய்க',
+        'vertical.allBtn': 'அனைத்து சேவைகளும்',
+        'founder.kicker': '02 / தலைமை & பற்றி',
+        'founder.name': 'ஹரிஷ் அழகேசன்',
+        'founder.role': 'நிறுவனர் & நிர்வாகக் கூட்டாளர்',
+        'founder.qualification': 'முதுகலைப் பட்டம் – M.Sc. Life Sciences',
+        'founder.bio': 'வட்ட உயிரி உற்பத்தி மற்றும் பண்ணை ஆலோசனை முயற்சிகளை வழிநடத்துகிறார்.',
+        'partners.title': 'பிற கூட்டாளர்கள்',
+        'partners.p2Name': 'திருமிகு பிரேமா',
+        'partners.p2Role': 'கூட்டாளர்',
+        'partners.p3Role': 'நிறுவனக் கூட்டாளர்',
+        'partners.p3Rep': 'பிரதிநிதி: திரு. Siddardha Renduchintala, நிறுவனர் & இயக்குநர்',
+        'partners.p3Desc': 'ஹைதராபாத்தைச் சேர்ந்த பல்துறை ஆராய்ச்சி மற்றும் ஆலோசனை நிறுவனம்.',
+        'booking.kicker': '03 / முன்பதிவு',
+        'booking.title': 'ஆலோசனை முன்பதிவு செய்க',
+        'booking.serviceLabel': 'சேவை',
+        'booking.optMushroom': 'காளான் வளர்ப்பு',
+        'booking.optBsf': 'BSF லார்வா வளர்ப்பு',
+        'booking.optWorkshops': 'நேரடிப் பயிற்சிப் பட்டறைகள்',
+        'booking.optGeneral': 'பொது ஆலோசனை',
+        'booking.modeLabel': 'முறை',
+        'booking.optOffice': 'திருவண்ணாமலை அலுவலகம்',
+        'booking.optOnline': 'இணைய அழைப்பு',
+        'booking.dateLabel': 'விரும்பிய தேதி',
+        'booking.nameLabel': 'முழுப் பெயர்',
+        'booking.namePlaceholder': 'உங்கள் பெயர்',
+        'booking.phoneLabel': 'தொலைபேசி / மின்னஞ்சல்',
+        'booking.phonePlaceholder': '+91 ... அல்லது மின்னஞ்சல்',
+        'booking.submit': 'கோரிக்கையை உறுதி செய்',
+        'booking.confirmed': (name, service, date) => `${name} (${service}, ${date}) ஆகியோரின் கோரிக்கை பதிவாகியுள்ளது. விரைவில் தொடர்பு கொள்வோம்.`,
+        'contact.kicker': '04 / இருப்பிடம்',
+        'contact.title': 'தொடர்பு & அலுவலகம்',
+        'contact.addressLabel': 'முகவரி',
+        'contact.addressValue': 'செங்கம் சாலை, திருவண்ணாமலை, தமிழ்நாடு, இந்தியா',
+        'contact.phoneLabel': 'தொலைபேசி',
+        'contact.hoursLabel': 'நேரம்',
+        'contact.hoursValue': 'திங்கள்–சனி, 09:30–18:00 IST',
+        'footer.firm': 'மவுண்டன் வைப்ஸ் எண்டர்பிரைஸ்',
+        'footer.rights': 'திருவண்ணாமலை, இந்தியா',
+        'footer.top': 'மேலே',
+        'footer.terms': 'விதிமுறைகள் & நிபந்தனைகள்',
+        'terms.kicker': 'சட்ட அறிவிப்பு',
+        'terms.title': 'விதிமுறைகள் & நிபந்தனைகள்',
+        'terms.back': '← தளத்திற்குத் திரும்புக',
+        'terms.p1': '<strong class="text-[#162419]">1. வரம்பு:</strong> இந்திய ஒப்பந்தச் சட்டம், 1872-ன் கீழ் <strong class="text-[#162419]">மவுண்டன் வைப்ஸ் எண்டர்பிரைஸ்</strong> இயக்கும் <strong class="text-[#162419]">mountainvibesenterprise.in</strong> பயன்பாட்டிற்கு இவ்விதிமுறைகள் பொருந்தும்.',
+        'terms.p2': '<strong class="text-[#162419]">2. ஆலோசனை மறுப்பு:</strong> காளான், BSF லார்வா, திசு வளர்ப்பு மற்றும் பொருளாதாரக் குறிப்புகள் தகவல் நோக்கத்திற்கானவை; விளைச்சல் சூழல் மற்றும் பராமரிப்பைப் பொறுத்தது.',
+        'terms.p3': '<strong class="text-[#162419]">3. முன்பதிவுகள்:</strong> இணைய வழி கோரிக்கைகள் நிறுவனத்தால் உறுதி செய்யப்படும் வரை ஒப்பந்தமாகாது.',
+        'terms.p4': '<strong class="text-[#162419]">4. தனியுரிமை:</strong> தகவல் தொழில்நுட்பச் சட்டம், 2000-க்கு இணங்க வினவல்களுக்கு மட்டுமே தொடர்பு விவரங்கள் பயன்படுத்தப்படும்.',
+        'terms.p5': '<strong class="text-[#162419]">5. அதிகார வரம்பு:</strong> இந்திய சட்டங்களுக்கு உட்பட்டது; திருவண்ணாமலை நீதிமன்றங்களின் அதிகார வரம்புக்கு உட்பட்டது.'
+      },
+      hi: {
+        pageTitle: 'माउंटेन वाइब्स एंटरप्राइज | मशरूम खेती और BSF लार्वा संवर्धन',
+        'brand.name': 'माउंटेन वाइब्स एंटरप्राइज',
+        'nav.services': 'सेवाएं',
+        'nav.founder': 'संस्थापक',
+        'nav.booking': 'बुकिंग',
+        'nav.contact': 'संपर्क',
+        'nav.bookBtn': 'बुक करें',
+        'hero.badge': 'तिरुपणमलाई, तमिलनाडु • सर्कुलर एग्री-बायोटेक',
+        'hero.title': 'मशरूम खेती और BSF लार्वा संवर्धन',
+        'hero.subtitle': 'क्षेत्रीय बायोमास को खाद्य मशरूम, उच्च-प्रोटीन ब्लैक सोल्जर फ्लाई लार्वा फ़ीड और जैविक फ़्रास खाद में बदलने वाली व्यावहारिक प्रणालियां।',
+        'hero.ctaPrimary': 'परामर्श बुक करें',
+        'hero.ctaSecondary': 'सेवाएं देखें',
+        'hero.cardLabel': 'फर्म विवरण',
+        'hero.firmLabel': 'स्वरूप',
+        'hero.firmValue': 'पंजीकृत साझेदारी फर्म',
+        'hero.baseLabel': 'स्थान',
+        'hero.baseValue': 'चेंगम रोड, तिरुपणमलाई',
+        'services.kicker': '01 / संचालन',
+        'services.title': 'हमारी सेवाएं',
+        'services.count': '3 मुख्य मॉड्यूल',
+        'services.learnMore': 'विवरण देखें →',
+        'services.s1Title': 'मशरूम खेती',
+        'services.s1Desc': 'इनडोर सेटअप, स्वच्छ स्पॉन प्रक्रियाएं, तापमान नियंत्रण और मूल्य-वर्धित ड्राई मशरूम उत्पाद।',
+        'services.s2Title': 'BSF लार्वा संवर्धन',
+        'services.s2Desc': 'जैविक कचरे से पोल्ट्री/एक्वाकल्चर फ़ीड और फ्रॉस बायो-फ़र्टिलाइज़र उत्पादन।',
+        'services.s5Title': 'व्यावहारिक कार्यशालाएं',
+        'services.s5Desc': 'किसानों, SHG और नए लोगों के लिए मशरूम उगाने और BSF लार्वा की देखभाल का आसान, व्यावहारिक प्रशिक्षण।',
+        'vertical.back': '← सेवाओं पर वापस जाएं',
+        'vertical.bookBtn': 'इस वर्टिकल के लिए परामर्श बुक करें',
+        'vertical.allBtn': 'सभी सेवाएं देखें',
+        'founder.kicker': '02 / नेतृत्व और परिचय',
+        'founder.name': 'हरीश अलगेशन',
+        'founder.role': 'संस्थापक और प्रबंध साझेदार',
+        'founder.qualification': 'स्नातकोत्तर – M.Sc. Life Sciences',
+        'founder.bio': 'सर्कुलर बायो-प्रोडक्शन और कृषि परामर्श पहलों का नेतृत्व कर रहे हैं।',
+        'partners.title': 'अन्य साझेदार',
+        'partners.p2Name': 'सुश्री प्रेमा',
+        'partners.p2Role': 'साझेदार',
+        'partners.p3Role': 'कंपनी साझेदार',
+        'partners.p3Rep': 'प्रतिनिधि: श्री Siddardha Renduchintala, संस्थापक और निदेशक',
+        'partners.p3Desc': 'हैदराबाद स्थित बहु-विषयक अनुसंधान और परामर्श कंपनी।',
+        'booking.kicker': '03 / शेड्यूलिंग',
+        'booking.title': 'परामर्श बुक करें',
+        'booking.serviceLabel': 'सेवा',
+        'booking.optMushroom': 'मशरूम खेती',
+        'booking.optBsf': 'BSF लार्वा संवर्धन',
+        'booking.optWorkshops': 'व्यावहारिक कार्यशालाएं',
+        'booking.optGeneral': 'सामान्य परामर्श',
+        'booking.modeLabel': 'माध्यम',
+        'booking.optOffice': 'तिरुपणमलाई कार्यालय',
+        'booking.optOnline': 'ऑनलाइन कॉल',
+        'booking.dateLabel': 'पसंदीदा तिथि',
+        'booking.nameLabel': 'पूरा नाम',
+        'booking.namePlaceholder': 'आपका नाम',
+        'booking.phoneLabel': 'फ़ोन / ईमेल',
+        'booking.phonePlaceholder': '+91 ... या ईमेल',
+        'booking.submit': 'अनुरोध पुष्टि करें',
+        'booking.confirmed': (name, service, date) => `${name} (${service}, ${date}) का अनुरोध दर्ज हो गया है। हम जल्द संपर्क करेंगे।`,
+        'contact.kicker': '04 / स्थान',
+        'contact.title': 'संपर्क और कार्यालय',
+        'contact.addressLabel': 'पता',
+        'contact.addressValue': 'चेंगम रोड, तिरुपणमलाई, तमिलनाडु, भारत',
+        'contact.phoneLabel': 'फ़ोन',
+        'contact.hoursLabel': 'समय',
+        'contact.hoursValue': 'सोम–शनि, 09:30–18:00 IST',
+        'footer.firm': 'माउंटेन वाइब्स एंटरप्राइज',
+        'footer.rights': 'तिरुपणमलाई, भारत',
+        'footer.top': 'ऊपर',
+        'footer.terms': 'नियम और शर्तें',
+        'terms.kicker': 'कानूनी सूचना',
+        'terms.title': 'नियम और शर्तें',
+        'terms.back': '← साइट पर वापस जाएं',
+        'terms.p1': '<strong class="text-[#162419]">1. क्षेत्र:</strong> भारतीय अनुबंध अधिनियम, 1872 के तहत <strong class="text-[#162419]">माउंटेन वाइब्स एंटरप्राइज</strong> द्वारा संचालित <strong class="text-[#162419]">mountainvibesenterprise.in</strong> के उपयोग पर ये नियम लागू होते हैं।',
+        'terms.p2': '<strong class="text-[#162419]">2. परामर्श अस्वीकरण:</strong> मशरूम, BSF लार्वा, टिशू कल्चर और आर्थिक नोट्स केवल जानकारी हेतु हैं; उपज स्वच्छता और जलवायु पर निर्भर करती है।',
+        'terms.p3': '<strong class="text-[#162419]">3. बुकिंग:</strong> ऑनलाइन अनुरोध फर्म की पुष्टि तक बाध्यकारी अनुबंध नहीं हैं।',
+        'terms.p4': '<strong class="text-[#162419]">4. गोपनीयता:</strong> सूचना प्रौद्योगिकी अधिनियम, 2000 के अनुरूप संपर्क विवरण केवल पूछताछ के उत्तर हेतु उपयोग होंगे।',
+        'terms.p5': '<strong class="text-[#162419]">5. क्षेत्राधिकार:</strong> भारत के कानूनों के अधीन; तिरुपणमलाई के सक्षम न्यायालयों का विशेष क्षेत्राधिकार।'
+      }
+    };
+
+    let currentLang = 'en';
+    let currentVertical = null;
+
+    const VERTICALS = {
+      mushroom: {
+        kicker: '01 / FUNGI',
+        titleKey: 'services.s1Title',
+        descKey: 'services.s1Desc',
+        bookingValue: 'Mushroom Farming'
+      },
+      bsf: {
+        kicker: '02 / ENTOMOLOGY',
+        titleKey: 'services.s2Title',
+        descKey: 'services.s2Desc',
+        bookingValue: 'BSF Larvae Cultivation'
+      },
+      workshops: {
+        kicker: '03 / TRAINING',
+        titleKey: 'services.s5Title',
+        descKey: 'services.s5Desc',
+        bookingValue: 'Hands-On Workshops'
+      }
+    };
+
+    function renderVerticalPage() {
+      if (!currentVertical || !VERTICALS[currentVertical]) return;
+      const v = VERTICALS[currentVertical];
+      document.getElementById('vertical-kicker').textContent = v.kicker;
+      document.getElementById('vertical-title').textContent = I18N[currentLang][v.titleKey];
+      document.getElementById('vertical-desc').textContent = I18N[currentLang][v.descKey];
+    }
+
+    function openVerticalPage(id) {
+      if (!VERTICALS[id]) return;
+      currentVertical = id;
+      renderVerticalPage();
+      document.getElementById('main-site').classList.add('hidden');
+      document.getElementById('terms-page').classList.add('hidden');
+      document.getElementById('vertical-page').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function bookCurrentVertical() {
+      const bookingVal = currentVertical && VERTICALS[currentVertical]
+        ? VERTICALS[currentVertical].bookingValue
+        : null;
+      showMainSite('#booking');
+      if (bookingVal) {
+        const select = document.getElementById('bService');
+        if (select) select.value = bookingVal;
+      }
+    }
+
+    function setLanguage(lang) {
+      const dict = I18N[lang] ? lang : 'en';
+      currentLang = dict;
+      document.documentElement.lang = dict;
+      document.title = I18N[dict].pageTitle;
+
+      try {
+        localStorage.setItem(STORAGE_KEY, dict);
+      } catch (e) {}
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.langBtn === dict));
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        const val = I18N[dict][key];
+        if (typeof val === 'string') {
+          if (key.startsWith('terms.p')) {
+            el.innerHTML = val;
+          } else {
+            el.textContent = val;
+          }
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (typeof I18N[dict][key] === 'string') {
+          el.placeholder = I18N[dict][key];
+        }
+      });
+
+      if (currentVertical) {
+        renderVerticalPage();
+      }
+    }
+
+    function openTermsPage() {
+      document.getElementById('main-site').classList.add('hidden');
+      document.getElementById('vertical-page').classList.add('hidden');
+      document.getElementById('terms-page').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showMainSite(hash) {
+      document.getElementById('terms-page').classList.add('hidden');
+      document.getElementById('vertical-page').classList.add('hidden');
+      document.getElementById('main-site').classList.remove('hidden');
+      if (hash) {
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const service = document.getElementById('bService').value;
+      const date = document.getElementById('bDate').value;
+      const name = document.getElementById('bName').value.trim();
+      const status = document.getElementById('bookingStatus');
+      const formatter = I18N[currentLang]['booking.confirmed'];
+      status.textContent = typeof formatter === 'function'
+        ? formatter(name, service, date)
+        : `Request logged for ${name} (${service} on ${date}).`;
+      status.classList.remove('hidden');
+      event.target.reset();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('bDate');
+      if (dateInput) {
+        dateInput.min = new Date().toISOString().split('T')[0];
+      }
+      let savedLang = 'en';
+      try {
+        savedLang = localStorage.getItem(STORAGE_KEY) || 'en';
+      } catch (e) {}
+      setLanguage(savedLang);
+    });
+  </script>
+</body>
+</html>
