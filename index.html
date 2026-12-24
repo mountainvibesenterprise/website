@@ -279,10 +279,17 @@
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#142217]" data-i18n="booking.title">Book a Consultation</h2>
       </div>
 
-      <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <form
+        id="bookingForm"
+        action="https://formsubmit.co/mountainvibesenterprise@gmail.com"
+        method="POST"
+        class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <input type="hidden" name="_subject" value="New Consultation Booking - Mountain Vibes Enterprise" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
         <div>
           <label for="bService" class="block font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1.5" data-i18n="booking.serviceLabel">Service</label>
-          <select id="bService" required class="w-full input-flat px-3 py-2 text-sm">
+          <select id="bService" name="Service" required class="w-full input-flat px-3 py-2 text-sm">
             <option value="Mushroom Farming" data-i18n="booking.optMushroom">Mushroom Farming</option>
             <option value="BSF Larvae Cultivation" data-i18n="booking.optBsf">BSF Larvae Cultivation</option>
             <option value="Hands-On Workshops" data-i18n="booking.optWorkshops">Hands-On Workshops</option>
@@ -291,22 +298,22 @@
         </div>
         <div>
           <label for="bMode" class="block font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1.5" data-i18n="booking.modeLabel">Mode</label>
-          <select id="bMode" required class="w-full input-flat px-3 py-2 text-sm">
+          <select id="bMode" name="Mode" required class="w-full input-flat px-3 py-2 text-sm">
             <option value="Tiruvannamalai Office" data-i18n="booking.optOffice">Tiruvannamalai Office</option>
             <option value="Online Call" data-i18n="booking.optOnline">Online Call</option>
           </select>
         </div>
         <div>
           <label for="bDate" class="block font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1.5" data-i18n="booking.dateLabel">Preferred Date</label>
-          <input id="bDate" type="date" required class="w-full input-flat px-3 py-2 text-sm" />
+          <input id="bDate" name="Preferred Date" type="date" required class="w-full input-flat px-3 py-2 text-sm" />
         </div>
         <div>
           <label for="bName" class="block font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1.5" data-i18n="booking.nameLabel">Full Name</label>
-          <input id="bName" type="text" required placeholder="Your name" data-i18n-placeholder="booking.namePlaceholder" class="w-full input-flat px-3 py-2 text-sm" />
+          <input id="bName" name="Full Name" type="text" required placeholder="Your name" data-i18n-placeholder="booking.namePlaceholder" class="w-full input-flat px-3 py-2 text-sm" />
         </div>
         <div>
           <label for="bPhone" class="block font-mono-tech text-[11px] uppercase font-semibold text-[#314535] mb-1.5" data-i18n="booking.phoneLabel">Phone / Email</label>
-          <input id="bPhone" type="text" required placeholder="+91 ... or email" data-i18n-placeholder="booking.phonePlaceholder" class="w-full input-flat px-3 py-2 text-sm" />
+          <input id="bPhone" name="Phone / Email" type="text" required placeholder="+91 ... or email" data-i18n-placeholder="booking.phonePlaceholder" class="w-full input-flat px-3 py-2 text-sm" />
         </div>
         <div class="flex items-end">
           <button type="submit" class="w-full ms-btn-primary py-2 px-5 text-sm font-semibold" data-i18n="booking.submit">
