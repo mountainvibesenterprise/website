@@ -72,11 +72,14 @@
     .ms-btn:hover {
       background-color: #DFEAD9;
     }
-    .ms-btn:active {
-      border-top: 2px solid var(--bevel-dark);
-      border-left: 2px solid var(--bevel-dark);
-      border-right: 2px solid var(--bevel-light);
-      border-bottom: 2px solid var(--bevel-light);
+    .ms-btn:active,
+    .ms-btn[aria-pressed="true"] {
+      background-color: var(--forest);
+      color: #EEF4EB;
+      border-top: 2px solid var(--forest-dark);
+      border-left: 2px solid var(--forest-dark);
+      border-right: 2px solid var(--forest-light);
+      border-bottom: 2px solid var(--forest-light);
     }
     .ms-btn-primary {
       background-color: var(--forest);
@@ -116,13 +119,166 @@
       outline: 2px solid var(--forest);
       outline-offset: -2px;
     }
+
+    /* ==================== SUBTLE BIO-OVERLAY ==================== */
+    .nature-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 30;
+    }
+
+    .corner-mushrooms {
+      position: fixed;
+      bottom: -4px;
+      right: 16px;
+      width: 96px;
+      height: auto;
+      z-index: 29;
+      pointer-events: none;
+      opacity: 0.85;
+      filter: drop-shadow(0 3px 5px rgba(20, 34, 23, 0.16));
+      transform-origin: bottom center;
+      animation: gentleSway 7s ease-in-out infinite;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
+    }
+
+    .ambient-fly {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 38px;
+      height: 38px;
+      opacity: 0.72;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 3px 4px rgba(20, 34, 23, 0.14));
+    }
+
+    .pop-mushroom {
+      position: absolute;
+      width: 40px;
+      height: 46px;
+      transform: translate(-50%, -75%) scale(0) rotate(var(--tilt, 0deg));
+      transform-origin: bottom center;
+      opacity: 0;
+      animation: mushroomPop var(--life, 1800ms) cubic-bezier(0.22, 1.45, 0.36, 1) forwards;
+      filter: drop-shadow(0 4px 7px rgba(20, 34, 23, 0.14));
+    }
+
+    @keyframes mushroomPop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -45%) scale(0.15) rotate(calc(var(--tilt, 0deg) - 10deg));
+      }
+      18% {
+        opacity: 0.9;
+        transform: translate(-50%, -80%) scale(1.05) rotate(var(--tilt, 0deg));
+      }
+      75% {
+        opacity: 0.85;
+        transform: translate(-50%, -76%) scale(0.98) rotate(var(--tilt, 0deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -68%) scale(0.75) rotate(var(--tilt, 0deg));
+      }
+    }
+
+    .pop-fly {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+      animation: flyLifecycle var(--life, 1350ms) ease-out forwards;
+      filter: drop-shadow(0 3px 5px rgba(20, 34, 23, 0.15));
+    }
+
+    .rain-mushroom {
+      position: absolute;
+      top: -48px;
+      width: 28px;
+      height: 32px;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 3px 5px rgba(20, 34, 23, 0.14));
+      animation: mushroomRain var(--fall-ms, 4600ms) linear forwards;
+    }
+
+    @keyframes mushroomRain {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(var(--start-rot, -8deg)) scale(0.75);
+      }
+      14% {
+        opacity: 0.72;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift-x, 28px), calc(100vh + 72px), 0) rotate(var(--end-rot, 18deg)) scale(0.92);
+      }
+    }
+
+    .wing-l {
+      transform-origin: 24px 22px;
+      animation: wingBeat 0.07s infinite alternate ease-in-out;
+    }
+
+    .wing-r {
+      transform-origin: 40px 22px;
+      animation: wingBeatReverse 0.07s infinite alternate ease-in-out;
+    }
+
+    @keyframes wingBeat {
+      from { transform: rotate(0deg) scaleY(1); }
+      to   { transform: rotate(-26deg) scaleY(0.45); }
+    }
+
+    @keyframes wingBeatReverse {
+      from { transform: rotate(0deg) scaleY(1); }
+      to   { transform: rotate(26deg) scaleY(0.45); }
+    }
+
+    @keyframes flyLifecycle {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.55) rotate(var(--dir, 0deg));
+      }
+      15% {
+        opacity: 0.88;
+        transform: translate(calc(-50% + var(--dx1, 18px)), calc(-50% + var(--dy1, -24px))) scale(0.96) rotate(var(--dir, 0deg));
+      }
+      60% {
+        opacity: 0.8;
+        transform: translate(calc(-50% + var(--dx2, 42px)), calc(-50% + var(--dy2, -12px))) scale(0.92) rotate(calc(var(--dir, 0deg) + 12deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx3, 70px)), calc(-50% + var(--dy3, -36px))) scale(0.75) rotate(calc(var(--dir, 0deg) - 8deg));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nature-overlay,
+      .corner-mushrooms { display: none; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Clean Sticky Header -->
   <header class="sticky top-0 z-40 ms-raised">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
       <!-- Brand -->
       <button type="button" onclick="showMainSite('#top')" class="flex items-center gap-3 text-left focus:outline-none">
         <div class="ms-sunken shrink-0" style="background-color: #FDFDFB">
@@ -139,13 +295,24 @@
       </button>
 
       <!-- Navigation -->
-      <div class="flex items-center gap-3 lg:gap-5">
+      <div class="flex items-center gap-2.5 lg:gap-4">
         <nav class="hidden md:flex items-center gap-3 lg:gap-5 text-xs font-semibold text-[#314535]">
           <a href="#services" onclick="showMainSite('#services')" class="hover:text-[#142217] transition-colors" data-i18n="nav.services">Services</a>
           <a href="#founder" onclick="showMainSite('#founder')" class="hover:text-[#142217] transition-colors" data-i18n="nav.founder">Founder</a>
           <a href="#booking" onclick="showMainSite('#booking')" class="hover:text-[#142217] transition-colors" data-i18n="nav.booking">Booking</a>
           <a href="#contact" onclick="showMainSite('#contact')" class="hover:text-[#142217] transition-colors" data-i18n="nav.contact">Contact</a>
         </nav>
+
+        <!-- Cursor Trail Toggle (OFF by default) -->
+        <button
+          type="button"
+          id="trailToggleBtn"
+          aria-pressed="false"
+          onclick="toggleCursorTrail()"
+          class="ms-btn px-2.5 py-1 text-[11px] font-mono-tech font-semibold whitespace-nowrap"
+          title="Toggle cursor/touch fly & mushroom trail">
+          Trail: OFF
+        </button>
 
         <!-- Language Switcher -->
         <div class="ms-sunken p-0.5 flex items-center gap-0.5" role="group" aria-label="Language selector">
@@ -265,7 +432,7 @@
             <h4 class="text-sm font-bold text-[#142217]" data-i18n="partners.p2Name">Ms. Prema</h4>
           </li>
           <li class="ms-raised px-4 py-3 space-y-0.5">
-            <p class="font-mono-tech text-[11px] uppercase font-semibold text-[#1F4D2B]" data-i18n="partners.p3Role">Co-Founder & Partner</p>
+            <p class="font-mono-tech text-[11px] uppercase font-semibold text-[#1F4D2B]" data-i18n="partners.p3Role">Co-Founder &amp; Partner</p>
             <h4 class="text-sm font-bold text-[#142217]">Mountain Vibes Research Services Private Limited</h4>
             <p class="text-xs font-medium text-[#142217]" data-i18n="partners.p3Rep">Represented by Mr. Siddardha Renduchintala, Founder &amp; Director</p>
             <p class="text-xs text-[#314535]" data-i18n="partners.p3Desc">Hyderabad-based multidisciplinary research and consulting company.</p>
@@ -281,7 +448,7 @@
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#142217]" data-i18n="booking.title">Book a Consultation</h2>
       </div>
 
-    <form
+      <form
         id="bookingForm"
         action="https://formsubmit.co/mountainvibesenterprise@gmail.com"
         method="POST"
@@ -441,7 +608,8 @@
       </div>
     </div>
   </section>
-<!-- ==================== CORNER MUSHROOMS & BIO-OVERLAY ==================== -->
+
+  <!-- ==================== CORNER MUSHROOMS & BIO-OVERLAY ==================== -->
   <svg class="corner-mushrooms" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M5 100 Q30 82 60 92 Q90 78 118 100 Z" fill="#1F4D2B"/>
     <path d="M15 100 Q45 86 75 94 Q100 84 115 100 Z" fill="#357044"/>
@@ -461,8 +629,10 @@
   <div class="nature-overlay" id="ecoTrailLayer" aria-hidden="true">
     <div class="ambient-fly" id="ambientFly"></div>
   </div>
+
   <script>
     const STORAGE_KEY = 'mve_lang';
+    const TRAIL_STORAGE_KEY = 'mve_cursor_trail';
 
     const SVG_LOGO_FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 70" fill="none">' +
@@ -852,20 +1022,6 @@
       }
     }
 
-    function handleBookingSubmit(event) {
-      event.preventDefault();
-      const service = document.getElementById('bService').value;
-      const date = document.getElementById('bDate').value;
-      const name = document.getElementById('bName').value.trim();
-      const status = document.getElementById('bookingStatus');
-      const formatter = I18N[currentLang]['booking.confirmed'];
-      status.textContent = typeof formatter === 'function'
-        ? formatter(name, service, date)
-        : `Request logged for ${name} (${service} on ${date}).`;
-      status.classList.remove('hidden');
-      event.target.reset();
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       const dateInput = document.getElementById('bDate');
       if (dateInput) {
@@ -877,6 +1033,251 @@
       } catch (e) {}
       setLanguage(savedLang);
     });
+
+    /* ==================== SUBTLE BIO-OVERLAY + TOGGLED TRAIL + LIGHT RAIN ==================== */
+    (() => {
+      const CONFIG = {
+        insectType: 'bsf',           // 'bsf' or 'bee'
+        trailEnabledByDefault: false,
+        moveCooldownMs: 210,
+        tapBurstCount: 1,
+        maxActiveNodes: 24,
+        mushroomLifetimeMs: 1700,
+        flyLifetimeMs: 1300,
+        ambientSpeed: 0.95,
+        rainCheckMinMs: 14000,
+        rainCheckMaxMs: 28000,
+        rainChance: 0.65,
+        rainMinDrops: 2,
+        rainMaxDrops: 4
+      };
+
+      const layer = document.getElementById('ecoTrailLayer');
+      const ambientFly = document.getElementById('ambientFly');
+      const toggleBtn = document.getElementById('trailToggleBtn');
+      if (!layer || !ambientFly) return;
+
+      let trailEnabled = CONFIG.trailEnabledByDefault;
+      try {
+        const savedTrail = localStorage.getItem(TRAIL_STORAGE_KEY);
+        if (savedTrail === '1' || savedTrail === '0') {
+          trailEnabled = savedTrail === '1';
+        }
+      } catch (e) {}
+
+      function syncTrailButton() {
+        if (!toggleBtn) return;
+        toggleBtn.setAttribute('aria-pressed', String(trailEnabled));
+        toggleBtn.textContent = trailEnabled ? 'Trail: ON' : 'Trail: OFF';
+      }
+
+      window.toggleCursorTrail = function toggleCursorTrail() {
+        trailEnabled = !trailEnabled;
+        try {
+          localStorage.setItem(TRAIL_STORAGE_KEY, trailEnabled ? '1' : '0');
+        } catch (e) {}
+        syncTrailButton();
+      };
+
+      syncTrailButton();
+
+      const MUSHROOM_PALETTES = [
+        { cap: '#1F4D2B', spots: '#EEF4EB', stem: '#D6E1D2' },
+        { cap: '#B8863B', spots: '#FDFDFB', stem: '#EEF4EB' },
+        { cap: '#6D8268', spots: '#EEF4EB', stem: '#D6E1D2' }
+      ];
+
+      function createMushroomSVG(palette) {
+        return `
+          <svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg">
+            <path d="M25 38 Q23 54 24 66 L40 66 Q41 54 39 38 Z" fill="${palette.stem}" stroke="#6D8268" stroke-width="1.5"/>
+            <path d="M10 40 C10 14, 54 14, 54 40 Z" fill="${palette.cap}" stroke="#142217" stroke-width="1.5"/>
+            <circle cx="22" cy="30" r="3.4" fill="${palette.spots}"/>
+            <circle cx="33" cy="23" r="4" fill="${palette.spots}"/>
+            <circle cx="44" cy="31" r="3" fill="${palette.spots}"/>
+          </svg>
+        `;
+      }
+
+      function createInsectSVG(type) {
+        if (type === 'bee') {
+          return `
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <ellipse class="wing-l" cx="24" cy="20" rx="10" ry="6" fill="rgba(238,244,235,0.88)" stroke="#314535" stroke-width="1.2"/>
+              <ellipse class="wing-r" cx="40" cy="20" rx="10" ry="6" fill="rgba(238,244,235,0.88)" stroke="#314535" stroke-width="1.2"/>
+              <ellipse cx="32" cy="36" rx="14" ry="10" fill="#B8863B" stroke="#142217" stroke-width="2"/>
+              <path d="M25 27 v18 M32 26 v20 M39 27 v18" stroke="#142217" stroke-width="3.6"/>
+              <circle cx="43" cy="33" r="2.2" fill="#142217"/>
+            </svg>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <ellipse class="wing-l" cx="22" cy="24" rx="13" ry="4.5" transform="rotate(-18 22 24)" fill="rgba(238,244,235,0.65)" stroke="#314535" stroke-width="1"/>
+            <ellipse class="wing-r" cx="42" cy="24" rx="13" ry="4.5" transform="rotate(18 42 24)" fill="rgba(238,244,235,0.65)" stroke="#314535" stroke-width="1"/>
+            <path d="M36 27 Q43 16 49 14 M38 29 Q47 22 53 23" stroke="#142217" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="32" cy="38" rx="6.5" ry="15" fill="#142217"/>
+            <ellipse cx="32" cy="34" rx="5.5" ry="3.2" fill="#357044"/>
+            <circle cx="35" cy="27" r="2.6" fill="#102B17"/>
+          </svg>
+        `;
+      }
+
+      ambientFly.innerHTML = createInsectSVG(CONFIG.insectType);
+
+      // Quiet ambient drift
+      let ax = window.innerWidth * 0.2;
+      let ay = window.innerHeight * 0.25;
+      let atx = ax;
+      let aty = ay;
+      let tick = 0;
+
+      function pickAmbientTarget() {
+        const pad = 80;
+        atx = pad + Math.random() * Math.max(120, window.innerWidth - pad * 2);
+        aty = 100 + Math.random() * Math.max(120, window.innerHeight - pad * 2.5);
+      }
+
+      function stepAmbient() {
+        tick += 0.04;
+        const dx = atx - ax;
+        const dy = aty - ay;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 28) {
+          pickAmbientTarget();
+        } else {
+          ax += (dx / dist) * CONFIG.ambientSpeed;
+          ay += (dy / dist) * CONFIG.ambientSpeed + Math.sin(tick) * 0.55;
+        }
+
+        const facing = dx >= 0 ? 1 : -1;
+        const tilt = Math.max(-12, Math.min(12, (dy / (dist || 1)) * 16));
+        ambientFly.style.transform = `translate(${ax}px, ${ay}px) scaleX(${facing}) rotate(${tilt}deg)`;
+        requestAnimationFrame(stepAmbient);
+      }
+
+      pickAmbientTarget();
+      requestAnimationFrame(stepAmbient);
+
+      function trimOldNodes() {
+        while (layer.childElementCount - 1 >= CONFIG.maxActiveNodes) {
+          const candidate = layer.firstElementChild;
+          if (candidate === ambientFly) break;
+          candidate.remove();
+        }
+      }
+
+      function spawnMushroom(x, y, scaleFactor = 0.85) {
+        trimOldNodes();
+        const palette = MUSHROOM_PALETTES[Math.floor(Math.random() * MUSHROOM_PALETTES.length)];
+        const el = document.createElement('div');
+        el.className = 'pop-mushroom';
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.width = `${38 * scaleFactor}px`;
+        el.style.height = `${44 * scaleFactor}px`;
+        el.style.setProperty('--tilt', `${(Math.random() * 24 - 12).toFixed(1)}deg`);
+        el.style.setProperty('--life', `${CONFIG.mushroomLifetimeMs}ms`);
+        el.innerHTML = createMushroomSVG(palette);
+
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), CONFIG.mushroomLifetimeMs + 60);
+      }
+
+      function spawnFly(x, y) {
+        trimOldNodes();
+        const angle = Math.random() * Math.PI * 2;
+        const spread = 35 + Math.random() * 35;
+        const dx1 = Math.cos(angle) * spread * 0.35;
+        const dy1 = Math.sin(angle) * spread * 0.35 - 12;
+        const dx2 = Math.cos(angle + 0.5) * spread * 0.7;
+        const dy2 = Math.sin(angle + 0.5) * spread * 0.7 - 20;
+        const dx3 = Math.cos(angle - 0.3) * spread;
+        const dy3 = Math.sin(angle - 0.3) * spread - 30;
+
+        const el = document.createElement('div');
+        el.className = 'pop-fly';
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.setProperty('--dx1', `${dx1.toFixed(1)}px`);
+        el.style.setProperty('--dy1', `${dy1.toFixed(1)}px`);
+        el.style.setProperty('--dx2', `${dx2.toFixed(1)}px`);
+        el.style.setProperty('--dy2', `${dy2.toFixed(1)}px`);
+        el.style.setProperty('--dx3', `${dx3.toFixed(1)}px`);
+        el.style.setProperty('--dy3', `${dy3.toFixed(1)}px`);
+        el.style.setProperty('--dir', `${((angle * 180) / Math.PI).toFixed(1)}deg`);
+        el.style.setProperty('--life', `${CONFIG.flyLifetimeMs}ms`);
+        el.innerHTML = createInsectSVG(CONFIG.insectType);
+
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), CONFIG.flyLifetimeMs + 60);
+      }
+
+      // Cursor & touch trail (only when toggled ON)
+      let lastSpawnTime = 0;
+
+      window.addEventListener('pointermove', (e) => {
+        if (!trailEnabled) return;
+        const now = performance.now();
+        if (now - lastSpawnTime < CONFIG.moveCooldownMs) return;
+        lastSpawnTime = now;
+
+        spawnMushroom(e.clientX, e.clientY, 0.7 + Math.random() * 0.25);
+        spawnFly(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (!trailEnabled) return;
+        spawnFly(e.clientX, e.clientY);
+        for (let i = 0; i < CONFIG.tapBurstCount; i++) {
+          const ox = e.clientX + (Math.random() * 28 - 14);
+          const oy = e.clientY + (Math.random() * 18 - 9);
+          spawnMushroom(ox, oy, 0.8 + Math.random() * 0.25);
+        }
+      }, { passive: true });
+
+      // Occasional, light mushroom rain
+      function spawnRainDrop() {
+        trimOldNodes();
+        const palette = MUSHROOM_PALETTES[Math.floor(Math.random() * MUSHROOM_PALETTES.length)];
+        const el = document.createElement('div');
+        const size = 22 + Math.random() * 12;
+        const fallMs = 4200 + Math.random() * 2400;
+        const driftX = (Math.random() * 70 - 35).toFixed(1) + 'px';
+        const startRot = (Math.random() * 24 - 12).toFixed(1) + 'deg';
+        const endRot = (Math.random() * 44 - 22).toFixed(1) + 'deg';
+
+        el.className = 'rain-mushroom';
+        el.style.left = `${4 + Math.random() * 92}%`;
+        el.style.width = `${size}px`;
+        el.style.height = `${size * 1.14}px`;
+        el.style.setProperty('--fall-ms', `${fallMs}ms`);
+        el.style.setProperty('--drift-x', driftX);
+        el.style.setProperty('--start-rot', startRot);
+        el.style.setProperty('--end-rot', endRot);
+        el.innerHTML = createMushroomSVG(palette);
+
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), fallMs + 100);
+      }
+
+      function scheduleRainShower() {
+        const delay = CONFIG.rainCheckMinMs + Math.random() * (CONFIG.rainCheckMaxMs - CONFIG.rainCheckMinMs);
+        setTimeout(() => {
+          if (!document.hidden && Math.random() < CONFIG.rainChance) {
+            const drops = CONFIG.rainMinDrops + Math.floor(Math.random() * (CONFIG.rainMaxDrops - CONFIG.rainMinDrops + 1));
+            for (let i = 0; i < drops; i++) {
+              setTimeout(spawnRainDrop, i * (350 + Math.random() * 550));
+            }
+          }
+          scheduleRainShower();
+        }, delay);
+      }
+
+      scheduleRainShower();
+    })();
   </script>
 </body>
 </html>
